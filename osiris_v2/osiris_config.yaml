@@ -1,0 +1,93 @@
+# ╔══════════════════════════════════════════════╗
+# ║   OSIRIS v2.0 — Example Configuration File  ║
+# ╚══════════════════════════════════════════════╝
+# All settings here are overridable via CLI flags.
+# CLI flags always take precedence over this file.
+
+# ── Performance ─────────────────────────────────
+threads: 20           # Max concurrent async requests
+timeout: 10           # Seconds per request (float allowed)
+retries: 3            # Retry attempts with exponential backoff
+delay: 0              # Milliseconds between requests (0 = off)
+bruteforce_timeout: 8 # Timeout specifically for file bruteforce
+
+# ── Crawler ─────────────────────────────────────
+crawl_depth: 2        # 0 = disabled, N = spider depth
+                      # Requires: pip install beautifulsoup4
+
+# ── Proxy ───────────────────────────────────────
+# proxy: "http://127.0.0.1:8080"     # HTTP proxy (Burp Suite, etc.)
+# proxy: "socks5://127.0.0.1:9050"   # SOCKS5 (Tor)
+proxy: null
+
+# ── Custom Request Headers ───────────────────────
+extra_headers:
+  # X-Forwarded-For: "127.0.0.1"
+  # X-Custom-Header: "value"
+
+# ── Module Toggle ───────────────────────────────
+# Set any to false to skip that check entirely
+modules:
+  headers:  true    # Security headers audit
+  sqli:     true    # SQL Injection
+  xss:      true    # Cross-Site Scripting
+  lfi:      true    # Local File Inclusion / Path Traversal
+  cmdi:     true    # Command Injection
+  xxe:      true    # XML External Entity
+  redirect: true    # Open Redirect
+  ssrf:     true    # Server-Side Request Forgery
+  files:    true    # Sensitive file/directory bruteforce
+
+# ── Custom Payload Files ─────────────────────────
+# Point to external payload lists (one entry per line).
+# If not set, built-in payloads are used.
+payloads:
+  # sqli_payloads:  "/path/to/sqli.txt"
+  # xss_payloads:   "/path/to/xss.txt"
+  # lfi_payloads:   "/path/to/lfi.txt"
+  # paths_wordlist: "/path/to/paths.txt"
+
+# ── POST Data ────────────────────────────────────
+# Default POST parameters to fuzz (overridden by --post-data).
+# post_data: "username=admin&password=test"
+post_data: null
+
+# ── Example Profiles ─────────────────────────────
+# To use a profile, copy its settings to the sections above.
+
+# profile_fast:
+#   threads: 40
+#   timeout: 5
+#   delay: 0
+#   crawl_depth: 0
+#   modules:
+#     headers: true
+#     sqli: true
+#     xss: true
+#     lfi: false
+#     cmdi: false
+#     xxe: false
+#     redirect: true
+#     ssrf: false
+#     files: false
+
+# profile_stealth:
+#   threads: 5
+#   timeout: 15
+#   delay: 2000
+#   retries: 5
+#   crawl_depth: 1
+
+# profile_api:
+#   threads: 10
+#   crawl_depth: 0
+#   modules:
+#     headers: true
+#     sqli: true
+#     xss: false
+#     lfi: false
+#     cmdi: true
+#     xxe: true
+#     redirect: false
+#     ssrf: true
+#     files: false
